@@ -25,7 +25,7 @@ footer{border-top:1px solid #ffffff14;text-align:center;padding:28px 18px;color:
 <section class="welcome"><div class="welcome-copy"><div class="eyebrow">YKTPULSE CINEMA</div><h1>Кино начинается с выбора.</h1><p>Ищи фильмы и сериалы по названию, знакомься с подробностями и переходи к площадкам, где можно найти просмотр.</p></div><div class="welcome-stat"><strong id="totalCount">—</strong>произведений в каталоге</div></section>
 <nav class="quicknav" aria-label="Разделы каталога"><a href="#recommendations">Выбор редакции</a><a href="#new">Новинки</a><a href="#movies">Фильмы</a><a href="#series">Сериалы</a></nav>
 <section class="section" id="recommendations"><div class="section-head"><div><div class="kicker">С чего начать</div><h2>Выбор редакции</h2><p>Подборка фильмов и сериалов для знакомства с каталогом</p></div><a class="section-link" href="#movies">Весь каталог ↓</a></div><div class="grid" id="recommendationsGrid"><div class="loading">Загружаем подборку…</div></div></section>
-<section class="section" id="new"><div class="section-head"><div><div class="kicker">Недавно добавлено</div><h2>Новые поступления</h2><p>Последние записи каталога — без случайных заглушек и выдуманных постеров</p></div></div><div class="grid" id="newGrid"><div class="loading">Загружаем…</div></div></section>
+<section class="section" id="new"><div class="section-head"><div><div class="kicker">Премьеры текущего года</div><h2>Новые фильмы 2026</h2><p>Фильмы, уже вышедшие в 2026 году. Список автоматически обновляется из кинобазы.</p></div></div><div class="grid" id="newGrid"><div class="loading">Загружаем…</div></div></section>
 <section class="section" id="movies"><div class="section-head"><div><div class="kicker">Большой экран</div><h2>Фильмы</h2><p>Полнометражное кино</p></div><a class="section-link" href="#top">Наверх ↑</a></div><div class="grid" id="moviesGrid"><div class="loading">Загружаем фильмы…</div></div></section>
 <section class="section" id="series"><div class="section-head"><div><div class="kicker">Истории по сериям</div><h2>Сериалы</h2><p>Сезоны, эпизоды и подробная информация</p></div><a class="section-link" href="#top">Наверх ↑</a></div><div class="grid" id="seriesGrid"><div class="loading">Загружаем сериалы…</div></div></section>
 <p class="note">YKTPULSE не хранит и не транслирует видео. Ссылки на видеоплощадки открывают поиск по названию; наличие конкретной публикации нужно проверять на самой площадке.</p>
@@ -37,7 +37,27 @@ let catalog={movies:[],series:[],recommendations:[]},allItems=[];
 const $=s=>document.querySelector(s),safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function card(x){const type=x.media_type==='tv'?'СЕРИАЛ':'ФИЛЬМ',score=x.rating?'<span class="rating">★ '+Number(x.rating).toFixed(1)+'</span>':'';const poster=x.poster?'<img loading="lazy" src="'+safe(x.poster)+'" alt="'+safe(x.title)+'" onerror="this.outerHTML=\'<div class=&quot;poster-placeholder&quot;>'+safe(x.title)+'</div>\'">':'<div class="poster-placeholder">'+safe(x.title)+'</div>';return '<article class="movie" data-id="'+safe(x.id)+'" data-source="'+safe(x.source)+'" data-type="'+safe(x.media_type)+'"><div class="poster">'+poster+score+'<span class="kind">'+type+'</span></div><h3 title="'+safe(x.title)+'">'+safe(x.title)+'</h3><div class="meta">'+safe(x.year||'Год не указан')+'</div></article>'}
 function render(id,items,limit){const el=document.getElementById(id);const list=(items||[]).slice(0,limit||items?.length||0);el.innerHTML=list.length?list.map(card).join(''):'<div class="empty">В этом разделе пока нет записей.</div>';el.querySelectorAll('.movie').forEach(n=>n.onclick=()=>{location.href='title.html?catalog='+encodeURIComponent(n.dataset.id)+'&source='+encodeURIComponent(n.dataset.source)})}
-async function load(){try{const r=await fetch('./data/catalog.json?'+Date.now());if(!r.ok)throw Error('catalog');catalog=await r.json();const movies=catalog.movies||[],series=catalog.series||[];allItems=[...movies,...series];$('#totalCount').textContent=allItems.length;render('recommendationsGrid',catalog.recommendations?.length?catalog.recommendations:allItems,12);const newest=[...allItems].sort((a,b)=>String(b.year||'').localeCompare(String(a.year||''))).slice(0,12);render('newGrid',newest,12);render('moviesGrid',movies,12);render('seriesGrid',series,12)}catch(e){for(const id of ['recommendationsGrid','newGrid','moviesGrid','seriesGrid'])document.getElementById(id).innerHTML='<div class="empty">Не удалось загрузить каталог. Обнови страницу позже.</div>'}}
+const TMDB_API='https://yktpulse-tmdb.sakhagorniy.workers.dev/3';
+async function loadNewReleases(){
+ const el=document.getElementById('newGrid'),today=new Date().toISOString().slice(0,10),year='2026';
+ el.innerHTML='<div class="loading">Загружаем свежие премьеры 2026 года…</div>';
+ const params=new URLSearchParams({language:'ru-RU',include_adult:'false',sort_by:'primary_release_date.desc','primary_release_date.gte':year+'-01-01','primary_release_date.lte':today,'vote_count.gte':'5',page:'1'});
+ try{
+  const response=await fetch(TMDB_API+'/discover/movie?'+params);
+  if(!response.ok)throw Error('TMDB '+response.status);
+  const data=await response.json();
+  const items=(data.results||[]).filter(x=>x.release_date&&x.release_date.startsWith(year)&&x.release_date<=today);
+  if(!items.length){el.innerHTML='<div class="empty">Пока не удалось получить список вышедших фильмов 2026 года.</div>';return}
+  el.innerHTML=items.slice(0,18).map(x=>{
+   const title=x.title||x.original_title||'Без названия',poster=x.poster_path?'https://image.tmdb.org/t/p/w500'+x.poster_path:'';
+   const image=poster?'<img loading="lazy" src="'+safe(poster)+'" alt="'+safe(title)+'" onerror="this.outerHTML=\'<div class=&quot;poster-placeholder&quot;>'+safe(title)+'</div>\'">':'<div class="poster-placeholder">'+safe(title)+'</div>';
+   const date=x.release_date.split('-').reverse().join('.');
+   return '<article class="movie" data-id="'+safe(x.id)+'"><div class="poster">'+image+(x.vote_average?'<span class="rating">★ '+Number(x.vote_average).toFixed(1)+'</span>':'')+'<span class="kind">2026</span></div><h3 title="'+safe(title)+'">'+safe(title)+'</h3><div class="meta">Премьера: '+date+'</div></article>';
+  }).join('');
+  el.querySelectorAll('.movie').forEach(n=>n.onclick=()=>{location.href='title.html?type=movie&id='+encodeURIComponent(n.dataset.id)});
+ }catch(e){el.innerHTML='<div class="empty">Не удалось загрузить новинки. Попробуй обновить страницу позже.</div>'}
+}
+async function load(){try{const r=await fetch('./data/catalog.json?'+Date.now());if(!r.ok)throw Error('catalog');catalog=await r.json();const movies=catalog.movies||[],series=catalog.series||[];allItems=[...movies,...series];$('#totalCount').textContent=allItems.length;render('recommendationsGrid',catalog.recommendations?.length?catalog.recommendations:allItems,12);loadNewReleases();render('moviesGrid',movies,12);render('seriesGrid',series,12)}catch(e){for(const id of ['recommendationsGrid','newGrid','moviesGrid','seriesGrid'])document.getElementById(id).innerHTML='<div class="empty">Не удалось загрузить каталог. Обнови страницу позже.</div>'}}
 load();
 </script>
 <script src="./live-search.js"></script>
