@@ -39,7 +39,24 @@ function card(x){const type=x.media_type==='tv'?'СЕРИАЛ':'ФИЛЬМ';cons
 function render(id,items){const el=document.getElementById(id);el.innerHTML=items&&items.length?items.map(card).join(''):'<div class="empty">В этом разделе пока нет подходящих записей.</div>';el.querySelectorAll('.movie').forEach(n=>n.onclick=()=>openDetail(n.dataset.id,n.dataset.source))}
 function draw(){const rec=(catalog.recommendations||[]).filter(x=>x.poster);render('recommendationsGrid',rec.slice(0,18));render('moviesGrid',(catalog.movies||[]).filter(x=>x.poster).slice(0,36));render('seriesGrid',(catalog.series||[]).filter(x=>x.poster).slice(0,36))}
 async function load(){try{const r=await fetch('./data/catalog.json?'+Date.now());if(!r.ok)throw Error();catalog=await r.json();allItems=[...(catalog.movies||[]),...(catalog.series||[])];draw();const d=catalog.updated_at?new Date(catalog.updated_at).toLocaleDateString('ru-RU'):'—';$('#status').textContent='Каталог обновлён '+d}catch(e){$('#status').textContent='Каталог временно недоступен';for(const id of ['recommendationsGrid','moviesGrid','seriesGrid'])document.getElementById(id).innerHTML='<div class="empty">Не удалось загрузить каталог. Попробуй обновить страницу позже.</div>'}}
-function openDetail(id,source){const x=allItems.find(v=>String(v.id)===String(id)&&v.source===source);if(!x)return;$('#modal').classList.add('open');$('#detail').innerHTML='<div class="detail">'+(x.poster?'<img src="'+safe(x.poster)+'" alt="'+safe(x.title)+'">':'')+'<div><div class="eyebrow">'+(x.media_type==='tv'?'СЕРИАЛ':'ФИЛЬМ')+' · '+safe(x.year||'')+'</div><h2>'+safe(x.title)+'</h2><div class="meta">'+(x.rating?'★ '+Number(x.rating).toFixed(1)+' · ':'')+safe((x.genres||[]).join(' / '))+'</div><p>'+safe(x.overview||'Описание в источнике не заполнено.')+'</p><p class="note">Источник метаданных: '+safe(x.source)+'. Видеопоток для этой карточки не подтверждён.</p></div></div>'}
+async function openDetail(id,source){
+ const x=allItems.find(v=>String(v.id)===String(id)&&v.source===source);if(!x)return;
+ $('#modal').classList.add('open');
+ const base='<div class="detail"><img src="'+safe(x.poster||'')+'" alt="'+safe(x.title)+'"><div><div class="eyebrow">'+(x.media_type==='tv'?'СЕРИАЛ':'ФИЛЬМ')+' · '+safe(x.year||'')+'</div><h2>'+safe(x.title)+'</h2><div class="meta">'+(x.rating?'★ '+Number(x.rating).toFixed(1)+' · ':'')+safe((x.genres||[]).join(' / '))+'</div><p>'+safe(x.overview||'Описание в источнике не заполнено.')+'</p><p class="note">Источник метаданных: '+safe(x.source)+'.</p></div></div>';
+ $('#detail').innerHTML=base;
+ if(x.source==='TVmaze'&&x.media_type==='tv'){
+  try{
+   const r=await fetch('https://api.tvmaze.com/shows/'+encodeURIComponent(x.id)+'?embed[]=cast&embed[]=crew');
+   if(!r.ok)throw Error('TVmaze unavailable');
+   const show=await r.json(),embedded=show._embedded||{};
+   const cast=(embedded.cast||[]).slice(0,12).map(v=>v.person?.name).filter(Boolean);
+   const directors=(embedded.crew||[]).filter(v=>/director/i.test(v.type||'')).map(v=>v.person?.name).filter(Boolean);
+   const people=(label,names)=>names.length?'<div class="detail-section"><h3>'+label+'</h3><p>'+names.map(safe).join(' · ')+'</p></div>':'';
+   const extra=people('В ролях',cast)+people('Режиссёр',directors);
+   if(extra)$('#detail').innerHTML=base.replace('</div></div>','</div>'+extra+'</div>');
+  }catch(e){$('#detail').innerHTML=base+'<p class="note">Актёрский состав и съёмочная группа временно недоступны.</p>'}
+ }
+}
 $('#close').onclick=()=>$('#modal').classList.remove('open');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')};
 $('#search').addEventListener('keydown',e=>{if(e.key==='Enter'){document.querySelector('#liveResults .live-result')?.click()}});
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{activeFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));const q=$('#search').value.toLowerCase().trim();const items=allItems.filter(x=>(activeFilter==='all'||x.media_type===activeFilter)&&(!q||[x.title,x.overview,...(x.genres||[])].join(' ').toLowerCase().includes(q)));render('recommendationsGrid',items.filter(x=>x.poster).slice(0,36))});
