@@ -8,11 +8,10 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 from pathlib import Path
 
+# Русскоязычные киноресурсы: заголовки и анонсы показываются читателям на русском.
 FEEDS = [
-    ("IndieWire · Рецензии", "https://www.indiewire.com/t/reviews/feed/", "Рецензия"),
-    ("RogerEbert.com · Рецензии", "https://www.rogerebert.com/reviews/feed", "Рецензия"),
-    ("Variety · Кино", "https://variety.com/v/film/feed/", "Новости кино"),
-    ("IndieWire · Новости", "https://www.indiewire.com/c/news/feed/", "Новости кино"),
+    ("КиноПоиск · Новости", "https://www.kinopoisk.ru/news.rss", "Новости кино"),
+    ("KinoNews.ru · Новости", "https://www.kinonews.ru/rss/", "Новости кино"),
 ]
 NS = {"media": "http://search.yahoo.com/mrss/", "content": "http://purl.org/rss/1.0/modules/content/"}
 
