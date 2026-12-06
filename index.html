@@ -20,7 +20,7 @@ footer{border-top:1px solid #ffffff14;text-align:center;padding:30px 18px;color:
 </style>
 </head>
 <body>
-<header class="site-header"><div class="nav"><a class="brand" href="#top"><span class="ykt">YKT</span>PULSE</a><nav class="nav-links"><a href="#recommendations">Подборки</a><a href="#movies">Фильмы</a><a href="#series">Сериалы</a></nav><div class="grow"></div><div class="search-wrap"><span class="search-icon">⌕</span><input id="search" class="search" placeholder="Найти фильм или сериал…" aria-label="Поиск фильмов и сериалов"><div id="liveResults" class="live-results" role="listbox"></div></div></div></header>
+<header class="site-header"><div class="nav"><a class="brand" href="#top"><span class="ykt">YKT</span>PULSE</a><nav class="nav-links"><a href="#recommendations">Подборки</a><a href="#movies">Фильмы</a><a href="#series">Сериалы</a></nav><div class="grow"></div><button class="btn" id="tmdbSetup" type="button" style="min-height:38px;padding:0 13px;font-size:12px">Подключить поиск</button><div class="search-wrap"><span class="search-icon">⌕</span><input id="search" class="search" placeholder="Найти фильм или сериал…" aria-label="Поиск фильмов и сериалов"><div id="liveResults" class="live-results" role="listbox"></div></div></div></header>
 <main id="top">
 <section class="hero"><div class="hero-content"><div class="kicker">YKTPULSE представляет</div><h1>Твоя следующая<br>киноистория.</h1><p>Находи фильмы и сериалы, открывай новые истории и возвращайся к любимым. Всё начинается с поиска.</p><div class="hero-actions"><a class="btn btn-primary" href="#recommendations">Открыть подборку</a><a class="btn" href="#movies">Исследовать каталог</a></div></div></section>
 <div class="intro" id="recommendations"><div><div class="kicker">Выбор редакции</div><h2>Что посмотреть</h2><p>Истории, с которых можно начать вечер.</p></div><div class="status" id="status">Загружаем каталог…</div></div>
@@ -28,9 +28,9 @@ footer{border-top:1px solid #ffffff14;text-align:center;padding:30px 18px;color:
 <section class="section" id="featured"><div class="section-head"><div><h2 class="section-title">Рекомендации</h2><div class="section-desc">Подборка из доступного каталога</div></div></div><div class="grid" id="recommendationsGrid"><div class="loading">Загружаем подборку…</div></div></section>
 <section class="section" id="movies"><div class="section-head"><div><h2 class="section-title">🎬 Фильмы</h2><div class="section-desc">Полнометражное кино</div></div></div><div class="grid" id="moviesGrid"><div class="loading">Загружаем фильмы…</div></div></section>
 <section class="section" id="series"><div class="section-head"><div><h2 class="section-title">🍿 Сериалы</h2><div class="section-desc">Сериалы и эпизоды</div></div></div><div class="grid" id="seriesGrid"><div class="loading">Загружаем сериалы…</div></div></section>
-<p class="note">YKTPULSE Cinema показывает открытые метаданные. Встроенное воспроизведение доступно только для видео с подтверждённой открытой лицензией или официально разрешённого встраивания.</p>
+<p class="note">YKTPULSE Cinema использует внешнюю кинобазу. Доступность просмотра показывается по данным партнёрских платформ; сайт не хранит и не транслирует фильмы.</p>
 </main>
-<footer>YKTPULSE CINEMA · Кино начинается с истории<br>Источники метаданных: Wikidata, Русская Википедия и TVmaze.</footer>
+<footer>YKTPULSE CINEMA · Кино начинается с истории<br>Поиск и карточки: The Movie Database (TMDB). Доступность просмотра: данные JustWatch через TMDB.</footer>
 <div class="modal" id="modal"><div class="dialog"><button class="close" id="close" aria-label="Закрыть">×</button><div id="detail"></div></div></div>
 <script>
 let catalog={movies:[],series:[],recommendations:[]},allItems=[],activeFilter='all';const $=s=>document.querySelector(s);
