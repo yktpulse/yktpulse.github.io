@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T12:37:23.236904+00:00",
+  "updated_at": "2026-12-06T13:06:52.413833+00:00",
   "items": [
     {
       "title": "Ханс Циммер хотел отказаться от работы над \"Дюной 3\"",
@@ -309,7 +309,20 @@
       "name": "KinoNews.ru · Новости",
       "url": "https://www.kinonews.ru/rss/",
       "category": "Новости кино"
+    },
+    {
+      "name": "ВКИНО.РУ · Рецензии",
+      "url": "https://wcinema.ru/rss/feed/reviews",
+      "category": "Рецензия"
+    },
+    {
+      "name": "ВКИНО.РУ · Статьи и интервью",
+      "url": "https://wcinema.ru/rss/feed/articles",
+      "category": "Интервью и статьи"
     }
   ],
-  "warnings": []
+  "warnings": [
+    "ВКИНО.РУ · Статьи и интервью: <urlopen error _ssl.c:1129: The handshake operation timed out>",
+    "ВКИНО.РУ · Рецензии: <urlopen error _ssl.c:1129: The handshake operation timed out>"
+  ]
 }
