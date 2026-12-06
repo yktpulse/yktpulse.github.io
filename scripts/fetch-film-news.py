@@ -26,7 +26,7 @@ def plain(value):
     p=TextOnly()
     try: p.feed(value or "")
     except Exception: pass
-    return re.sub(r"\\s+", " ", " ".join(p.parts)).strip()
+    return re.sub(r"\s+", " ", " ".join(p.parts)).strip()
 
 def child_text(node, names):
     for name in names:
@@ -93,5 +93,5 @@ def sort_key(item):
 unique.sort(key=sort_key, reverse=True)
 payload={"updated_at":datetime.now(timezone.utc).isoformat(),"items":unique[:60],"sources":[{"name":f[0],"url":f[1],"category":f[2]} for f in FEEDS],"warnings":errors}
 out=Path("data/film-news.json"); out.parent.mkdir(parents=True,exist_ok=True)
-out.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+out.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 print("Saved",len(payload["items"]),"items; warnings:",len(errors))
