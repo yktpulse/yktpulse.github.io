@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 # Русскоязычные киноресурсы: заголовки и анонсы показываются читателям на русском.
 FEEDS = [
@@ -43,7 +44,7 @@ def parse_date(value):
 def fetch(feed):
     source, url, category = feed
     req=Request(url, headers={"User-Agent":"YKTPULSE-Cinema/1.0 (+https://yktpulse.github.io)","Accept":"application/rss+xml, application/atom+xml, application/xml, text/xml"})
-    with urlopen(req, timeout=25) as response:
+    with urlopen(req, timeout=12) as response:
         raw=response.read(4_000_000)
     root=ET.fromstring(raw)
     items=root.findall(".//item")
@@ -75,13 +76,17 @@ def fetch(feed):
 
 all_items=[]
 errors=[]
-for feed in FEEDS:
-    try:
-        all_items.extend(fetch(feed))
-        print("OK:",feed[0])
-    except Exception as exc:
-        errors.append(feed[0]+": "+str(exc))
-        print("WARN:",feed[0],str(exc))
+# Fetch independent feeds concurrently so one slow publisher does not delay the whole update.
+with ThreadPoolExecutor(max_workers=min(6, len(FEEDS) or 1)) as pool:
+    jobs={pool.submit(fetch, feed): feed for feed in FEEDS}
+    for job in as_completed(jobs):
+        feed=jobs[job]
+        try:
+            all_items.extend(job.result())
+            print("OK:",feed[0])
+        except Exception as exc:
+            errors.append(feed[0]+": "+str(exc))
+            print("WARN:",feed[0],str(exc))
 # newest first, deduplicate canonical URLs
 seen=set(); unique=[]
 for item in all_items:
