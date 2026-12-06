@@ -4,6 +4,13 @@ const API='https://yktpulse-tmdb.sakhagorniy.workers.dev/3';
 const input=document.getElementById('search'),panel=document.getElementById('liveResults'),modal=document.getElementById('modal'),detail=document.getElementById('detail');
 if(!input||!panel||!modal||!detail)return;
 let timer,seq=0;
+const platformSites=[['VK Видео','vk.com'],['YouTube','youtube.com'],['Rutube','rutube.ru'],['Одноклассники Видео','ok.ru'],['Кинопоиск','kinopoisk.ru'],['Иви','ivi.ru'],['Okko','okko.tv'],['Wink','wink.ru'],['КИОН','kion.ru'],['START','start.ru'],['PREMIER','premier.one'],['Amediateka','amediateka.ru'],['Netflix','netflix.com']];
+const heroPlatforms=document.getElementById('heroPlatforms');
+if(heroPlatforms){
+ heroPlatforms.innerHTML=platformSites.map(([name,domain])=>'<a class="platform-link" href="https://www.google.com/search?q='+encodeURIComponent('site:'+domain+' '+(input.value.trim()||'фильмы сериалы смотреть'))+'" target="_blank" rel="noopener noreferrer">'+esc(name)+' ↗</a>').join('');
+ heroPlatforms.addEventListener('click',e=>{const link=e.target.closest('a.platform-link');if(!link)return;const pair=platformSites.find(([name])=>link.textContent.includes(name));if(pair)link.href='https://www.google.com/search?q='+encodeURIComponent('site:'+pair[1]+' '+(input.value.trim()||'фильмы сериалы смотреть'));});
+}
+
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img=p=>p?'https://image.tmdb.org/t/p/w500'+p:'';
 const api=async p=>{const r=await fetch(API+p);if(!r.ok){let msg='API_ERROR';try{const d=await r.json();msg=d.status_message||d.error||msg}catch{}throw Error(r.status===401?'TMDB_AUTH_ERROR':msg)}return r.json()};
