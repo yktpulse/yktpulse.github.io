@@ -24,7 +24,7 @@ main{max-width:1500px;margin:auto;padding:30px clamp(18px,4vw,58px) 70px}.welcom
 <main id="top">
 <section class="welcome"><div class="welcome-copy"><div class="eyebrow">YKTPULSE CINEMA</div><h1>Кино начинается с выбора.</h1><p>Ищи фильмы и сериалы по названию, знакомься с подробностями и переходи к площадкам, где можно найти просмотр.</p></div><div class="welcome-stat"><strong id="totalCount">—</strong>произведений в каталоге</div></section>
 <nav class="quicknav" aria-label="Разделы каталога"><a href="#recommendations">Выбор редакции</a><a href="#new">Новинки</a><a href="#myCinema">Моё кино</a><a href="#filmNews">Новости кино</a><a href="#movies">Фильмы</a><a href="#series">Сериалы</a><a href="extensions.html">Расширения</a></nav>
-<section class="section" id="myCinema"><div class="section-head"><div><div class="kicker">Твоя коллекция</div><h2>Моё кино</h2><p>Списки хранятся в этом браузере на этом устройстве.</p></div></div><div class="save-tabs"><button class="active" data-save-tab="favorite">Избранное ♥</button><button data-save-tab="later">Посмотреть позже</button><button data-save-tab="watched">Просмотрено</button></div><div class="grid" id="savedGrid"><div class="empty">Добавляй фильмы и сериалы в свои списки из их карточек.</div></div></section><section class="section" id="new"><div class="section-head"><div><div class="kicker">Свежие премьеры</div><h2>Новинки кино и сериалов</h2><p>Недавно вышедшие фильмы и сериалы. Список обновляется из TMDB.</p></div></div><div class="filters" aria-label="Фильтр новинок"><button class="filter active" type="button" data-new-filter="all">Всё</button><button class="filter" type="button" data-new-filter="movie">Фильмы</button><button class="filter" type="button" data-new-filter="tv">Сериалы</button></div><div class="grid" id="newGrid"><div class="loading">Загружаем новинки…</div></div></section><section class="section" id="filmNews"><div class="section-head"><div><div class="kicker">Пресса и критика</div><h2>Новости кино и мнения критиков</h2><p>Свежие рецензии, интервью и новости из профильных киноизданий</p></div><a class="section-link" href="#filmNews">Обновляется автоматически</a></div><div class="news-filters"><button class="news-filter active" data-news-filter="all">Все материалы</button><button class="news-filter" data-news-filter="Рецензия">Рецензии</button><button class="news-filter" data-news-filter="Новости кино">Новости и интервью</button></div><div class="news-grid" id="filmNewsGrid"><div class="loading">Загружаем публикации…</div></div><p class="note">Показываем заголовки и короткие анонсы. Полные материалы открываются на сайтах издателей.</p></section><section class="section" id="recommendations"><div class="section-head"><div><div class="kicker">С чего начать</div><h2>Выбор редакции</h2><p>Подборка фильмов и сериалов для знакомства с каталогом</p></div><a class="section-link" href="#movies">Весь каталог ↓</a></div><div class="grid" id="recommendationsGrid"><div class="loading">Загружаем подборку…</div></div></section>
+<section class="section" id="myCinema"><div class="section-head"><div><div class="kicker">Твоя коллекция</div><h2>Моё кино</h2><p>Списки хранятся в этом браузере на этом устройстве.</p></div></div><div class="save-tabs"><button class="active" data-save-tab="favorite">Избранное ♥</button><button data-save-tab="later">Посмотреть позже</button><button data-save-tab="watched">Просмотрено</button></div><div class="grid" id="savedGrid"><div class="empty">Добавляй фильмы и сериалы в свои списки из их карточек.</div></div></section><section class="section" id="new"><div class="section-head"><div><div class="kicker">Свежие премьеры</div><h2>Новинки кино и сериалов</h2><p>Недавно вышедшие фильмы и сериалы. Список обновляется из TMDB.</p></div></div><div class="filters" aria-label="Фильтры новинок"><button class="filter active" type="button" data-new-filter="all">Всё</button><button class="filter" type="button" data-new-filter="movie">Фильмы</button><button class="filter" type="button" data-new-filter="tv">Сериалы</button><select class="filter" id="newPeriod" aria-label="Период премьер"><option value="30">За 30 дней</option><option value="90">За 3 месяца</option><option value="365" selected>За год</option><option value="1095">За 3 года</option></select><select class="filter" id="newGenre" aria-label="Жанр премьер"><option value="">Все жанры</option><option value="28">Боевик</option><option value="12">Приключения</option><option value="16">Мультфильм</option><option value="35">Комедия</option><option value="80">Криминал</option><option value="99">Документальный</option><option value="18">Драма</option><option value="10751">Семейный</option><option value="14">Фэнтези</option><option value="36">История</option><option value="27">Ужасы</option><option value="9648">Детектив</option><option value="10749">Мелодрама</option><option value="878">Фантастика</option><option value="53">Триллер</option><option value="10752">Военный</option><option value="37">Вестерн</option><option value="10759">Боевик и приключения (сериалы)</option><option value="10765">Фантастика и фэнтези (сериалы)</option></select></div><div class="grid" id="newGrid"><div class="loading">Загружаем новинки…</div></div></section><section class="section" id="filmNews"><div class="section-head"><div><div class="kicker">Пресса и критика</div><h2>Новости кино и мнения критиков</h2><p>Свежие рецензии, интервью и новости из профильных киноизданий</p></div><a class="section-link" href="#filmNews">Обновляется автоматически</a></div><div class="news-filters"><button class="news-filter active" data-news-filter="all">Все материалы</button><button class="news-filter" data-news-filter="Рецензия">Рецензии</button><button class="news-filter" data-news-filter="Новости кино">Интервью и статьи</button><button class="news-filter" data-news-filter="Новости кино">Новости</button></div><div class="news-grid" id="filmNewsGrid"><div class="loading">Загружаем публикации…</div></div><p class="note">Показываем заголовки и короткие анонсы. Полные материалы открываются на сайтах издателей.</p></section><section class="section" id="recommendations"><div class="section-head"><div><div class="kicker">С чего начать</div><h2>Выбор редакции</h2><p>Подборка фильмов и сериалов для знакомства с каталогом</p></div><a class="section-link" href="#movies">Весь каталог ↓</a></div><div class="grid" id="recommendationsGrid"><div class="loading">Загружаем подборку…</div></div></section>
 
 <section class="section" id="movies"><div class="section-head"><div><div class="kicker">Большой экран</div><h2>Фильмы</h2><p>Полнометражное кино</p></div><a class="section-link" href="#top">Наверх ↑</a></div><div class="grid" id="moviesGrid"><div class="loading">Загружаем фильмы…</div></div></section>
 <section class="section" id="series"><div class="section-head"><div><div class="kicker">Истории по сериям</div><h2>Сериалы</h2><p>Сезоны, эпизоды и подробная информация</p></div><a class="section-link" href="#top">Наверх ↑</a></div><div class="grid" id="seriesGrid"><div class="loading">Загружаем сериалы…</div></div></section>
@@ -44,51 +44,32 @@ document.querySelectorAll('[data-save-tab]').forEach(b=>b.addEventListener('clic
 function card(x){const type=x.media_type==='tv'?'СЕРИАЛ':'ФИЛЬМ',score=x.rating?'<span class="rating">★ '+Number(x.rating).toFixed(1)+'</span>':'';const poster=x.poster?'<img loading="lazy" src="'+safe(x.poster)+'" alt="'+safe(x.title)+'" onerror="this.outerHTML=\'<div class=&quot;poster-placeholder&quot;>'+safe(x.title)+'</div>\'">':'<div class="poster-placeholder">'+safe(x.title)+'</div>';return '<article class="movie" data-id="'+safe(x.id)+'" data-source="'+safe(x.source)+'" data-type="'+safe(x.media_type)+'"><div class="poster">'+poster+score+'<span class="kind">'+type+'</span></div><h3 title="'+safe(x.title)+'">'+safe(x.title)+'</h3><div class="meta">'+safe(x.year||'Год не указан')+'</div></article>'}
 function render(id,items,limit){const el=document.getElementById(id);const list=(items||[]).slice(0,limit||items?.length||0);el.innerHTML=list.length?list.map(card).join(''):'<div class="empty">В этом разделе пока нет записей.</div>';el.querySelectorAll('.movie').forEach(n=>n.onclick=()=>{location.href='title.html?catalog='+encodeURIComponent(n.dataset.id)+'&source='+encodeURIComponent(n.dataset.source)})}
 const TMDB_API='https://yktpulse-tmdb.sakhagorniy.workers.dev/3';
-let newReleaseItems=[],newReleaseFilter='all';
+let newReleaseItems=[],newReleaseFilter='all',newReleasePeriod=365,newReleaseGenre='';
+const dateDaysAgo=days=>{const d=new Date();d.setDate(d.getDate()-days);return d.toISOString().slice(0,10)};
 async function loadNewReleases(){
  const el=document.getElementById('newGrid');
- const year=String(new Date().getFullYear());
- const today=new Date().toISOString().slice(0,10);
- el.innerHTML='<div class="loading">Загружаем свежие премьеры…</div>';
- const makeParams=(dateKey)=>new URLSearchParams({
-  language:'ru-RU',include_adult:'false',sort_by:dateKey+'.desc',
-  [dateKey+'.gte']:year+'-01-01',[dateKey+'.lte']:today,
-  'vote_count.gte':'3',page:'1'
- });
+ const today=new Date().toISOString().slice(0,10),from=dateDaysAgo(Number(newReleasePeriod));
+ el.innerHTML='<div class="loading">Загружаем премьеры за выбранный период…</div>';
+ const makeParams=dateKey=>{const p=new URLSearchParams({language:'ru-RU',include_adult:'false',sort_by:dateKey+'.desc',[dateKey+'.gte']:from,[dateKey+'.lte']:today,'vote_count.gte':'2',page:'1'});if(newReleaseGenre)p.set('with_genres',newReleaseGenre);return p};
  try{
-  const [movieResponse,tvResponse]=await Promise.all([
-   fetch(TMDB_API+'/discover/movie?'+makeParams('primary_release_date')),
-   fetch(TMDB_API+'/discover/tv?'+makeParams('first_air_date'))
-  ]);
-  if(!movieResponse.ok)throw Error('TMDB movies '+movieResponse.status);
-  if(!tvResponse.ok)throw Error('TMDB series '+tvResponse.status);
-  const [movies,tv]=await Promise.all([movieResponse.json(),tvResponse.json()]);
-  const movieItems=(movies.results||[]).filter(x=>x.release_date&&x.release_date.startsWith(year)&&x.release_date<=today).map(x=>({...x,media_type:'movie',display_title:x.title||x.original_title||'Без названия',display_date:x.release_date}));
-  const tvItems=(tv.results||[]).filter(x=>x.first_air_date&&x.first_air_date.startsWith(year)&&x.first_air_date<=today).map(x=>({...x,media_type:'tv',display_title:x.name||x.original_name||'Без названия',display_date:x.first_air_date}));
-  newReleaseItems=[...movieItems,...tvItems].sort((a,b)=>b.display_date.localeCompare(a.display_date));
-  renderNewReleases(newReleaseFilter);
-  document.querySelectorAll('[data-new-filter]').forEach(button=>button.addEventListener('click',()=>{
-   newReleaseFilter=button.dataset.newFilter;
-   document.querySelectorAll('[data-new-filter]').forEach(b=>b.classList.toggle('active',b===button));
-   renderNewReleases(newReleaseFilter);
-  }));
- }catch(e){
-  el.innerHTML='<div class="empty">Не удалось загрузить новинки. Проверь подключение TMDB и обнови страницу.</div>';
- }
+  const types=newReleaseFilter==='all'?['movie','tv']:[newReleaseFilter];
+  const responses=await Promise.all(types.map(type=>fetch(TMDB_API+'/discover/'+type+'?'+makeParams(type==='movie'?'primary_release_date':'first_air_date'))));
+  if(responses.some(r=>!r.ok))throw Error('TMDB '+responses.find(r=>!r.ok).status);
+  const datasets=await Promise.all(responses.map(r=>r.json()));
+  newReleaseItems=datasets.flatMap((data,i)=>{const type=types[i];return (data.results||[]).map(x=>({...x,media_type:type,display_title:type==='tv'?(x.name||x.original_name||'Без названия'):(x.title||x.original_title||'Без названия'),display_date:type==='tv'?x.first_air_date:x.release_date})).filter(x=>x.display_date&&x.display_date>=from&&x.display_date<=today)});
+  newReleaseItems.sort((a,b)=>b.display_date.localeCompare(a.display_date));
+  renderNewReleases();
+ }catch(e){el.innerHTML='<div class="empty">Не удалось загрузить новинки. Попробуй изменить фильтры или обновить страницу.</div>'}
 }
-function renderNewReleases(filter){
- const el=document.getElementById('newGrid');
- const items=newReleaseItems.filter(x=>filter==='all'||x.media_type===filter).slice(0,18);
- if(!items.length){el.innerHTML='<div class="empty">В этой категории пока нет премьер за '+new Date().getFullYear()+' год.</div>';return}
- el.innerHTML=items.map(x=>{
-  const title=x.display_title,poster=x.poster_path?'https://image.tmdb.org/t/p/w500'+x.poster_path:'';
-  const image=poster?'<img loading="lazy" src="'+safe(poster)+'" alt="'+safe(title)+'" onerror="this.outerHTML=\'<div class=&quot;poster-placeholder&quot;>'+safe(title)+'</div>\'">':'<div class="poster-placeholder">'+safe(title)+'</div>';
-  const date=x.display_date.split('-').reverse().join('.');
-  const label=x.media_type==='tv'?'СЕРИАЛ':'ФИЛЬМ';
-  return '<article class="movie" data-id="'+safe(x.id)+'" data-type="'+x.media_type+'"><div class="poster">'+image+(x.vote_average?'<span class="rating">★ '+Number(x.vote_average).toFixed(1)+'</span>':'')+'<span class="kind">'+label+'</span></div><h3 title="'+safe(title)+'">'+safe(title)+'</h3><div class="meta">Премьера: '+date+'</div></article>';
- }).join('');
- el.querySelectorAll('.movie').forEach(n=>n.onclick=()=>{location.href='title.html?type='+encodeURIComponent(n.dataset.type)+'&id='+encodeURIComponent(n.dataset.id)});
+function renderNewReleases(){
+ const el=document.getElementById('newGrid'),items=newReleaseItems.slice(0,24);
+ if(!items.length){el.innerHTML='<div class="empty">За выбранный период по этим фильтрам премьер не найдено.</div>';return}
+ el.innerHTML=items.map(x=>{const title=x.display_title,poster=x.poster_path?'https://image.tmdb.org/t/p/w500'+x.poster_path:'',image=poster?'<img loading="lazy" src="'+safe(poster)+'" alt="'+safe(title)+'" onerror="this.outerHTML=\'<div class=&quot;poster-placeholder&quot;>'+safe(title)+'</div>\'">':'<div class="poster-placeholder">'+safe(title)+'</div>',date=x.display_date.split('-').reverse().join('.'),label=x.media_type==='tv'?'СЕРИАЛ':'ФИЛЬМ';return '<article class="movie" data-id="'+safe(x.id)+'" data-type="'+x.media_type+'"><div class="poster">'+image+(x.vote_average?'<span class="rating">★ '+Number(x.vote_average).toFixed(1)+'</span>':'')+'<span class="kind">'+label+'</span></div><h3 title="'+safe(title)+'">'+safe(title)+'</h3><div class="meta">Премьера: '+date+'</div></article>'}).join('');
+ el.querySelectorAll('.movie').forEach(n=>n.onclick=()=>location.href='title.html?type='+encodeURIComponent(n.dataset.type)+'&id='+encodeURIComponent(n.dataset.id));
 }
+document.querySelectorAll('[data-new-filter]').forEach(button=>button.addEventListener('click',()=>{newReleaseFilter=button.dataset.newFilter;document.querySelectorAll('[data-new-filter]').forEach(b=>b.classList.toggle('active',b===button));loadNewReleases()}));
+document.getElementById('newPeriod').addEventListener('change',e=>{newReleasePeriod=e.target.value;loadNewReleases()});
+document.getElementById('newGenre').addEventListener('change',e=>{newReleaseGenre=e.target.value;loadNewReleases()});
 let filmNewsItems=[];
 async function loadFilmNews(){
  const el=document.getElementById('filmNewsGrid');
