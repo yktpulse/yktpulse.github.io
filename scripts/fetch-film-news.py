@@ -12,6 +12,8 @@ from pathlib import Path
 FEEDS = [
     ("КиноПоиск · Новости", "https://www.kinopoisk.ru/news.rss", "Новости кино"),
     ("KinoNews.ru · Новости", "https://www.kinonews.ru/rss/", "Новости кино"),
+    ("ВКИНО.РУ · Рецензии", "https://wcinema.ru/rss/feed/reviews", "Рецензия"),
+    ("ВКИНО.РУ · Статьи и интервью", "https://wcinema.ru/rss/feed/articles", "Интервью и статьи"),
 ]
 NS = {"media": "http://search.yahoo.com/mrss/", "content": "http://purl.org/rss/1.0/modules/content/"}
 
