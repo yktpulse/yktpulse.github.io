@@ -1,3 +1,4 @@
+
 /**
  * YKTPULSE Cinema — TMDB proxy for Cloudflare Workers
  * Configure secret TMDB_TOKEN in Worker settings. Never commit the token.
@@ -17,20 +18,25 @@ export default {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: cors });
     }
+
     if (origin && origin !== ALLOWED_ORIGIN) {
       return new Response("Origin not allowed", { status: 403, headers: cors });
     }
+
     if (request.method !== "GET") {
       return new Response("Method not allowed", { status: 405, headers: cors });
     }
+
     if (!env.TMDB_TOKEN) {
       return new Response(JSON.stringify({ error: "TMDB_TOKEN is not configured" }), {
-        status: 503, headers: { ...cors, "Content-Type": "application/json" }
+        status: 503,
+        headers: { ...cors, "Content-Type": "application/json" }
       });
     }
 
     const incoming = new URL(request.url);
     const path = incoming.pathname;
+
     const allowed =
       path === "/3/search/multi" ||
       path === "/3/discover/movie" ||
@@ -43,6 +49,7 @@ export default {
     }
 
     const target = new URL("https://api.themoviedb.org" + path);
+
     for (const [key, value] of incoming.searchParams) {
       target.searchParams.set(key, value);
     }
@@ -57,6 +64,10 @@ export default {
     const headers = new Headers(cors);
     headers.set("Content-Type", upstream.headers.get("Content-Type") || "application/json");
     headers.set("Cache-Control", "public, max-age=300");
-    return new Response(upstream.body, { status: upstream.status, headers });
+
+    return new Response(upstream.body, {
+      status: upstream.status,
+      headers
+    });
   }
 };
